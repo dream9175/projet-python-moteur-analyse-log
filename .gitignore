@@ -1,0 +1,10 @@
+.venv/
+.venv-dev/
+.mypy_cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+outputs/
+*.tmp
+coverage/
+.pytest_cache/
