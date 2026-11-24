@@ -1,0 +1,13 @@
+{"timestamp":"2026-01-15T10:00:17Z","level":"INFO","ip":"192.0.2.40","user":"dave","payload":{"event":"login_success"}}
+{"timestamp":"2026-01-15T10:00:18Z","level":"ERROR","ip":"192.0.2.10","user":"alice","payload":{"event":"login_failed"}}
+{"timestamp":"2026-01-15T10:00:19Z","level":"ERROR","ip":"192.0.2.10","user":"alice","payload":{"event":"login_failed"}}
+{"timestamp":"2026-01-15T10:00:20Z","level":"INFO","ip":"198.51.100.20","user":"bob","payload":"login_failed"}
+{"timestamp":"2026-01-15T10:00:21Z","level":"INFO","ip":"192.0.2.10","user":"alice","payload":"login_success"}
+{"timestamp":"2026-01-15T10:00:22Z","level":"ERROR","ip":"198.51.100.20","user":"bob","payload":{"event":"login_failed"}}
+2026-01-15T10:00:23Z|ERROR|192.0.2.40|carol|login_failed
+{"timestamp":"2026-01-15T10:00:24Z","level":"ERROR","ip":"198.51.100.20","user":"bob","payload":{"event":"login_failed"}}
+{"timestamp":"2026-01-15T10:00:25Z","level":"INFO","ip":"198.51.100.20","user":"bob","payload":{"event":"login_success"}}
+{"timestamp":"2026-01-15T10:00:26Z","level":"INFO","ip":"192.0.2.40","user":"carol","payload":{"event":"login_success"}}
+{"timestamp":"2026-01-15T10:00:27Z","level":"CRITICAL","ip":"203.0.113.30","user":"service","payload":"service unavailable"}
+{"timestamp":"2026-01-15T10:00:28Z","level":"DEBUG","ip":"192.0.2.10","user":"alice","payload":{"event":"heartbeat"}}
+["192.0.2.10",22,"TCP"]

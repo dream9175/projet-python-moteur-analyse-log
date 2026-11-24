@@ -1,0 +1,17 @@
+{"timestamp":"2026-01-15T10:00:00Z","level":"INFO","ip":"192.0.2.10","user":"alice","payload":{"event":"login_success"},"port":22,"protocol":"TCP"}
+{"timestamp":"2026-01-15T10:00:01Z","level":"ERROR","ip":"192.0.2.10","user":"alice","payload":{"event":"login_failed"},"port":22,"protocol":"TCP"}
+{"timestamp":"2026-01-15T10:00:02Z","level":" warning ","ip":"198.51.100.20","user":" bob ","payload":{"event":"heartbeat"}}
+{"timestamp":"2026-01-15T10:00:03Z","level":" error ","ip":"192.0.2.10","user":"alice","payload":" login_failed "}
+{"timestamp":"2026-01-15T10:00:04","level":"INFO","ip":"203.0.113.30","user":"service","payload":["203.0.113.30",443,"tcp"]}
+{"timestamp":"2026-01-15T10:00:05Z","level":"ERROR","ip":"192.0.2.10","user":"alice","payload":{"event":"login_failed"}}
+{"timestamp":"2026-01-15T10:00:06Z","level":"ERROR","ip":"192.0.2.10","user":"alice","payload":{"event":"login_failed"}}
+
+{"timestamp":
+{"timestamp":"2026-01-15T10:00:09Z","level":"ERROR","ip":"999.999.999.999","user":"alice","payload":{"event":"login_failed"}}
+{"timestamp":"not-a-date","level":"ERROR","ip":"192.0.2.10","user":"alice","payload":{"event":"login_failed"}}
+2026-01-15T10:00:11Z|warning|192.0.2.40| carol | disk usage high 
+{"timestamp":"2026-01-15T10:00:12Z","level":"CRITICAL","ip":"198.51.100.20","user":"bob","payload":{"level":"ERROR","code":503,"event":"service_failure","port":443,"protocol":"TCP"}}
+{"timestamp":"2026-01-15T10:00:13Z","level":"INFO","ip":"192.0.2.10","user":"alice","payload":{"event":"login_success"}}
+{"timestamp":"2026-01-15T10:00:14Z","level":"ERROR","ip":"192.0.2.10","user":"alice","payload":{"event":"login_failed"}}
+{"timestamp":"2026-01-15T10:00:15Z","level":"INFO","ip":"203.0.113.30","user":"service","payload":{"event":"heartbeat"}}
+{"timestamp":"2026-01-15T10:00:16Z","level":"ERROR","ip":"192.0.2.10","user":"alice","payload":{"event":"login_failed"}}
