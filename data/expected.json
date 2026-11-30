@@ -1,0 +1,55 @@
+{
+  "description": "Manually derived expectations for demo_part1.log followed by demo_part2.log, threshold 3, default skip-invalid mode, and blacklist.txt.",
+  "input_order": ["data/demo_part1.log", "data/demo_part2.log"],
+  "threshold": 3,
+  "ingestion": {
+    "lines": 30,
+    "blank_lines": 1,
+    "invalid_lines": 5,
+    "valid_lines": 24
+  },
+  "invalid_records": [
+    {"source": "demo_part1.log", "line": 9, "reason": "Malformed JSON"},
+    {"source": "demo_part1.log", "line": 10, "reason": "Invalid IP address"},
+    {"source": "demo_part1.log", "line": 11, "reason": "Invalid timestamp"},
+    {"source": "demo_part2.log", "line": 12, "reason": "Unsupported severity DEBUG"},
+    {"source": "demo_part2.log", "line": 13, "reason": "Connection metadata alone is not a complete log"}
+  ],
+  "counts_by_level": {"INFO": 9, "WARNING": 2, "ERROR": 11, "CRITICAL": 2},
+  "counts_by_payload_kind": {"raw": 6, "mapping": 16, "error": 1, "connection": 1},
+  "counts_by_user": {"alice": 11, "bob": 6, "carol": 3, "dave": 1, "service": 3},
+  "counts_by_ip": {"192.0.2.10": 11, "192.0.2.40": 4, "198.51.100.20": 6, "203.0.113.30": 3},
+  "active_ips": ["192.0.2.10", "192.0.2.40", "198.51.100.20", "203.0.113.30"],
+  "error_ips": ["192.0.2.10", "192.0.2.40", "198.51.100.20", "203.0.113.30"],
+  "error_ip_definition": "An IP with at least one ERROR or CRITICAL record",
+  "blacklist": ["198.51.100.20", "203.0.113.99"],
+  "set_operations": {
+    "union": ["192.0.2.10", "192.0.2.40", "198.51.100.20", "203.0.113.30", "203.0.113.99"],
+    "intersection": ["198.51.100.20"],
+    "difference_active_minus_blacklist": ["192.0.2.10", "192.0.2.40", "203.0.113.30"],
+    "symmetric_difference": ["192.0.2.10", "192.0.2.40", "203.0.113.30", "203.0.113.99"]
+  },
+  "total_alerts": 11,
+  "alerts_by_type": {"blacklist": 6, "critical": 2, "brute_force": 3},
+  "alert_events": [
+    {"timestamp": "2026-01-15T10:00:02+00:00", "ip": "198.51.100.20", "user": "bob", "types": ["blacklist"]},
+    {"timestamp": "2026-01-15T10:00:05+00:00", "ip": "192.0.2.10", "user": "alice", "types": ["brute_force"]},
+    {"timestamp": "2026-01-15T10:00:12+00:00", "ip": "198.51.100.20", "user": "bob", "types": ["blacklist", "critical"]},
+    {"timestamp": "2026-01-15T10:00:18+00:00", "ip": "192.0.2.10", "user": "alice", "types": ["brute_force"]},
+    {"timestamp": "2026-01-15T10:00:20+00:00", "ip": "198.51.100.20", "user": "bob", "types": ["blacklist"]},
+    {"timestamp": "2026-01-15T10:00:22+00:00", "ip": "198.51.100.20", "user": "bob", "types": ["blacklist"]},
+    {"timestamp": "2026-01-15T10:00:24+00:00", "ip": "198.51.100.20", "user": "bob", "types": ["blacklist", "brute_force"]},
+    {"timestamp": "2026-01-15T10:00:25+00:00", "ip": "198.51.100.20", "user": "bob", "types": ["blacklist"]},
+    {"timestamp": "2026-01-15T10:00:27+00:00", "ip": "203.0.113.30", "user": "service", "types": ["critical"]}
+  ],
+  "notes": [
+    "Alerts are counted separately when multiple rules trigger on the same record.",
+    "alice reaches threshold at 10:00:05, resets at 10:00:13, and reaches it again at 10:00:18 across the file boundary.",
+    "A fourth consecutive failure does not repeat an alert within the same streak.",
+    "bob's INFO login_failed counts toward the failure streak: the event, not severity alone, defines an authentication failure.",
+    "carol has only one failure before a success and therefore generates no brute_force alert.",
+    "The naive timestamp on part 1 line 5 is interpreted as UTC.",
+    "Connection payload metadata on part 1 line 5 normalizes to (203.0.113.30, 443, TCP).",
+    "Only documentation address ranges are used in valid records and blacklist entries."
+  ]
+}
