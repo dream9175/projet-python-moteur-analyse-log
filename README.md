@@ -8,53 +8,37 @@ Nous avons écrit un moteur Python qui lit des journaux ligne par ligne et signa
 
 ## Lancer la démo
 
-Il faut **Python 3.10 ou plus récent**. Ouvrez un terminal dans le dossier qui contient `main.py`, puis lancez la démo :
-
-```text
-python main.py
-```
-
-Si votre système utilise `python3`, lancez `python3 main.py`.
-
-La commande lit les deux journaux de `data/`, affiche un résumé dans le terminal et écrit les résultats dans `outputs/`. Ouvrez `outputs/rapport.html` dans votre navigateur pour parcourir le rapport.
-
-Pour afficher aussi un aperçu des **trois premiers événements valides** dans le terminal :
-
-```text
-python main.py --preview 3
-```
-
-L’option `--preview 3` ajoute seulement cet aperçu. Les mêmes lignes sont analysées et les mêmes fichiers de sortie sont générés avec ou sans l’option.
-
-<details>
-<summary>Lancer la démo dans un environnement virtuel</summary>
-
-Si vous voulez isoler le projet, créez un environnement virtuel avant de lancer la démo. Nous utilisons uniquement la bibliothèque standard de Python, donc `requirements.txt` est vide et aucune installation avec `pip` n’est nécessaire.
-
-Sur macOS ou Linux :
+Il faut **Python 3.10 ou plus récent**. Avec macOS ou Linux, ouvrez un terminal dans le dossier qui contient `main.py`, puis lancez les commandes suivantes.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python main.py
+python -m pip install --no-index -r requirements.txt
+python main.py --preview 3
 ```
 
-Sur Windows PowerShell :
+<details>
+<summary>Commandes pour Windows PowerShell</summary>
+
+Ouvrez PowerShell dans le dossier qui contient `main.py`, puis lancez :
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 python main.py
 ```
 
-Si PowerShell bloque l’activation, lancez directement `.\.venv\Scripts\python.exe main.py`.
+Pour afficher aussi un aperçu dans le terminal, lancez `python main.py --preview 3`.
 
 </details>
+
+Nous ajoutons `--preview 3` dans l’exemple macOS/Linux pour montrer les **trois premiers événements valides après normalisation**. C’est utile pour voir concrètement comment le moteur interprète une ligne, par exemple quand il uniformise le niveau de gravité. Le `3` fixe le nombre d’événements affichés. Sans cette option, on voit le résumé et on obtient les mêmes fichiers de sortie.
+
+Le moteur utilise la bibliothèque standard de Python, ce qui explique pourquoi `requirements.txt` est vide. La démo lit les deux journaux de `data/`. Pour parcourir les résultats, ouvrez `outputs/rapport.html` dans votre navigateur.
 
 Sur cet essai, nous obtenons **24 événements valides, 5 entrées rejetées et 1 ligne vide**, soit 30 lignes lues. Parmi les **11 alertes**, 6 concernent une IP sur liste noire, 3 une série d’échecs de connexion et 2 un événement `CRITICAL`. Une même ligne peut déclencher deux règles. Nous avons regroupé les résultats attendus dans [data/expected.json](data/expected.json).
 
 <details>
 <summary>Retrouver un résultat dans les quatre fichiers de sortie</summary>
+  
 | Dans `outputs/` | Ce qu’on peut y lire |
 | --- | --- |
 | `rapport.html` | La répartition des événements, deux classements indépendants (utilisateurs et IP) et les premières alertes. |
