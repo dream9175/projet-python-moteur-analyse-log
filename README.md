@@ -20,13 +20,16 @@ python main.py --preview 3
 <details>
 <summary>Commandes pour Windows PowerShell</summary>
 
-Ouvrez PowerShell dans le dossier qui contient `main.py`, puis lancez :
+Ouvrez PowerShell dans le dossier qui contient `main.py`. Créez et activez un environnement virtuel, puis lancez la démo :
 
 ```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --no-index -r requirements.txt
 python main.py
 ```
 
-Pour afficher aussi un aperçu dans le terminal, lancez `python main.py --preview 3`.
+Une fois l’environnement activé, `python` utilise automatiquement l’interpréteur de `.venv`. Pour afficher aussi un aperçu dans le terminal, lancez `python main.py --preview 3`.
 
 </details>
 
